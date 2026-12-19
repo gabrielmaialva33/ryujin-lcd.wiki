@@ -1,0 +1,66 @@
+# Sensor page and daemon
+
+`ryujin run` keeps a sensor page with up to three lines on the panel: always, or only while the machine is hot.
+It reads `~/.config/ryujin/config.toml` (or `$XDG_CONFIG_HOME/ryujin/config.toml`). Every key is optional, and
+`ryujin config` prints the default:
+
+```toml
+mode = "auto"        # "auto": idle screen, sensors while hot · "sensors": always the sensors
+interval = 2         # seconds between readings, 1 to 60
+# idle_gif = 0       # stored GIF for the idle screen; the ROG animation without it
+
+lines = [
+    { label = "CPU", sensor = "cpu" },
+    { label = "Water", sensor = "water" },
+    { label = "Pump", sensor = "pump" },
+]
+
+[hot]
+cpu = 75.0
+water = 45.0
+margin = 5.0
+hold = 10
+```
+
+The desktop app's **Sensor page** edits the same file with a preview (see [[Desktop app]]).
+
+## Sensors
+
+| Name | Reading | Source |
+|---|---|---|
+| `cpu` | CPU temperature | hwmon `coretemp` (Intel) or `k10temp` (AMD) |
+| `gpu` | GPU temperature | NVML (NVIDIA driver) |
+| `water` | Coolant temperature | The cooler |
+| `cpu_load` | CPU load, % | `/proc/stat` |
+| `gpu_load` | GPU load, % | NVML |
+| `ram` | Memory in use, % | `/proc/meminfo` |
+| `pump` | Pump speed, rpm | The cooler |
+| `fan` | Pump-fan speed, rpm | The cooler |
+| `driver/tempN`, `driver/fanN` | Any hwmon input, e.g. `nct6798/fan2` | hwmon |
+
+Join up to four sensors on one line with `+`, for example `cpu+cpu_load` shows `70 °C 12%`. A reading that is not
+available shows `--`; without the NVIDIA driver that is the case for `gpu` and `gpu_load`.
+
+## Limits
+
+- One to three lines.
+- Labels are plain ASCII, up to 18 characters: the panel's font has no accents there.
+- `interval` goes from 1 to 60 seconds. `idle_gif` goes from 0 to 15.
+- `[hot]` values are plain numbers, and `margin` is not negative.
+
+A file that breaks one of these is rejected with a message saying which.
+
+## How `auto` decides
+
+- The machine turns **hot** when the CPU **or** the water stays at or above its limit for `hold` seconds.
+- It turns **cool** again when both stay `margin` degrees below their limits for `hold` seconds.
+- A short spike does not flip the screen. A missing reading keeps the last verdict only while hot.
+- While cool the panel shows `idle_gif`, or the ROG animation if that slot is empty or its upload did not finish.
+
+## Behaviour worth knowing
+
+- Only lines whose values changed are sent, so the page updates in place without flicker.
+- About every 30 seconds it asks the panel what it shows, and takes the screen back if another program changed it.
+- If the cooler disappears (unplug, suspend), it retries every 5 seconds.
+- On stop it tries to leave the idle screen on.
+- Restart it after editing the file: `systemctl --user restart ryujin`.
