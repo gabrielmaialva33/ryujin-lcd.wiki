@@ -52,8 +52,11 @@ stops the upload and removes the partial file. See [[Storage and uploads]].
 ## Sensor page
 
 This page edits `~/.config/ryujin/config.toml`, the file `ryujin run` reads, with a preview of the page on the
-left. Saving the form rewrites the file without comments; use **Edit the file as TOML instead** to keep them.
-Restart `ryujin run` after saving. Every setting is described in [[Sensor page and daemon]].
+left. Changes save by themselves a moment after you stop typing, and `ryujin run` picks them up within a few
+seconds: there is nothing to restart. The form rewrites the file without comments; **Edit TOML** edits the file
+itself, keeps them, and saves with **Save**. **Turn on** starts `ryujin run` now and with every session (it
+installs and enables `ryujin.service` if needed); **Turn off** stops and disables it. Every setting is
+described in [[Sensor page and daemon]].
 
 ## Tray icon
 

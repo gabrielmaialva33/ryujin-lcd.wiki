@@ -46,6 +46,9 @@ install -Dm644 contrib/ryujin.service ~/.config/systemd/user/ryujin.service
 systemctl --user enable --now ryujin
 ```
 
+The desktop app's **Turn on** button on the Sensor page does the same, with `ExecStart` pointing at the
+`ryujin` it finds next to the app or on `PATH`.
+
 ## 5. Desktop app (optional)
 
 ```sh

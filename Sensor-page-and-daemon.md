@@ -63,4 +63,6 @@ A file that breaks one of these is rejected with a message saying which.
 - About every 30 seconds it asks the panel what it shows, and takes the screen back if another program changed it.
 - If the cooler disappears (unplug, suspend), it retries every 5 seconds.
 - On stop it tries to leave the idle screen on.
-- Restart it after editing the file: `systemctl --user restart ryujin`.
+- It reads the file again whenever it changes, so edits apply within one round without a restart. A file that
+  does not parse is reported in the log (`journalctl --user -u ryujin`) and the previous settings stay.
+  `ryujin run --mode` still wins over the file's `mode`.
