@@ -38,16 +38,16 @@ You should see the model, firmware, coolant temperature, pump speed, what is on 
 
 ## 4. Keep the sensors running with your session (optional)
 
-`ryujin run` shows an idle screen and switches to the sensor page while the machine is hot
-(see [[Sensor page and daemon]]).
+`ryujin run` keeps your screen while the machine is cool and switches to the sensor page while it is hot
+(see [[Sensor page and daemon]]). With the desktop app you can skip this step: **Sensors → Apply** sets it up.
 
 ```sh
 install -Dm644 contrib/ryujin.service ~/.config/systemd/user/ryujin.service
 systemctl --user enable --now ryujin
 ```
 
-The desktop app's **Turn on** button on the Sensor page does the same, with `ExecStart` pointing at the
-`ryujin` it finds next to the app or on `PATH`.
+The desktop app does the same when you apply **Sensors** or press **Turn on** on the Sensor page, with
+`ExecStart` pointing at the `ryujin` it finds next to the app or on `PATH`.
 
 ## 5. Desktop app (optional)
 

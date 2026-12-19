@@ -14,9 +14,11 @@ try the lock and skip a round when busy, so they never block you.
 
 ### The screen I picked goes away after a while
 
-`ryujin run` in `auto` mode puts its idle screen or sensor page back about 30 seconds after another program changes
-the panel. Set `idle_gif` to the GIF you want, use `--mode sensors`, or stop it:
-`systemctl --user stop ryujin`.
+The readings take over while the machine is hot (the CPU or the coolant at its limit on the Sensor page), or all
+the time when **Show** is **Always** (`mode = "sensors"`). Applying a screen in the app sets **Show** back to
+**When hot**; from the command line, set `mode = "auto"`. After a hot spell your screen comes back, except a
+picture, which gives way to `idle_gif`: store it as a GIF if it must come back. To stop the readings entirely,
+**Turn off** on the Sensor page, or `systemctl --user disable --now ryujin`.
 
 ### Slots show no thumbnail
 

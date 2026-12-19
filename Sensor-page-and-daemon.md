@@ -55,12 +55,19 @@ A file that breaks one of these is rejected with a message saying which.
 - The machine turns **hot** when the CPU **or** the water stays at or above its limit for `hold` seconds.
 - It turns **cool** again when both stay `margin` degrees below their limits for `hold` seconds.
 - A short spike does not flip the screen. A missing reading keeps the last verdict only while hot.
-- While cool the panel shows `idle_gif`, or the ROG animation if that slot is empty or its upload did not finish.
+- While cool the panel starts on `idle_gif`, or the ROG animation if that slot is empty or its upload did not
+  finish.
+- A screen you put up while cool (from the app, or `ryujin show`, `rog` or `clock`) stays. After a hot spell it
+  comes back: the ROG animation, a GIF that is still playable, or the clock in 24-hour format (the cooler does not
+  report the format). A picture, whose slot the cooler does not report, and a deleted or incomplete GIF give way
+  to `idle_gif` or the ROG animation. Changing `idle_gif` or restarting `ryujin run` resets the choice.
 
 ## Behaviour worth knowing
 
 - Only lines whose values changed are sent, so the page updates in place without flicker.
-- About every 30 seconds it asks the panel what it shows, and takes the screen back if another program changed it.
+- It asks the panel what it shows about every 30 seconds and whenever it switches to or from the readings.
+  While readings are due (hot, or `sensors` mode) it puts them back if another program changed the screen;
+  while cool it keeps the new screen, except stale sensor lines.
 - If the cooler disappears (unplug, suspend), it retries every 5 seconds.
 - On stop it tries to leave the idle screen on.
 - It reads the file again whenever it changes, so edits apply within one round without a restart. A file that

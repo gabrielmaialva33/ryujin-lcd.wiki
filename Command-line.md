@@ -46,7 +46,8 @@ GIFs stay animated. Everything else becomes a JPEG. Details are in [[Storage and
 
 - Every command holds an exclusive lock on the cooler's HID node, across users. A second command waits for it.
 - `ryujin run` tries the lock each round and skips the round when busy, so one-off commands work while it runs.
-  It takes the screen back within about 30 seconds.
+  While the machine is cool, the screen a command puts up stays; while hot, or in `sensors` mode, the readings
+  come back at the next panel check.
 - Only one `ryujin run` runs per user.
 - Ctrl-C, SIGTERM and SIGHUP cancel an upload cleanly. `delete` finishes first, so the screen comes back.
 - liquidctl, OpenRGB and similar programs do **not** use this lock. Keep them off the cooler during an upload.

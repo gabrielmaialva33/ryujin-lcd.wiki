@@ -24,9 +24,14 @@ only changes the **preview** on the drawing, and nothing reaches the cooler unti
 | **Animation** | The ROG animation built into the cooler |
 | **Your files** | A stored GIF or picture, or a new file to upload |
 | **Clock** | 24-hour or 12-hour; the cooler takes the time from this computer when you apply |
-| **Sensors** | The sensor page; `ryujin run` must be active to keep its readings current |
+| **Sensors** | Live readings, kept on the panel even after you close the window |
 
 - **Apply** (Ctrl+Enter) is enabled only when the preview differs from the panel.
+- **Sensors → Apply** does everything the readings need: it sets **Show** to **Always** and starts the
+  sensor updates (`ryujin run`) if they are off, now and with each session. There is nothing to turn on first.
+- Applying the animation, a file or the clock afterwards sets **Show** back to **When hot** once the new
+  screen is up, so the readings return only when the machine is hot. **Store only** and brightness leave it
+  alone.
 - **Revert** (Esc) drops the preview and goes back to what the panel shows.
 - The line next to the buttons says what Apply will do, for example "Replaces GIF slot 4 and shows the new file."
 
@@ -54,9 +59,9 @@ stops the upload and removes the partial file. See [[Storage and uploads]].
 This page edits `~/.config/ryujin/config.toml`, the file `ryujin run` reads, with a preview of the page on the
 left. Changes save by themselves a moment after you stop typing, and `ryujin run` picks them up within a few
 seconds: there is nothing to restart. The form rewrites the file without comments; **Edit TOML** edits the file
-itself, keeps them, and saves with **Save**. **Turn on** starts `ryujin run` now and with every session (it
-installs and enables `ryujin.service` if needed); **Turn off** stops and disables it. Every setting is
-described in [[Sensor page and daemon]].
+itself, keeps them, and saves with **Save**. **Turn off** stops the sensor updates and keeps them from starting
+with the session; **Turn on** starts them again (installing and enabling `ryujin.service` if needed), as
+**Sensors → Apply** does. Every setting is described in [[Sensor page and daemon]].
 
 ## Tray icon
 
@@ -82,6 +87,8 @@ Clicking the icon also opens the window.
 
 ## Living with `ryujin run`
 
-The app and `ryujin run` share the cooler through a lock. In `auto` mode the daemon checks the panel every
-30 seconds or so and puts its idle screen or sensor page back. The app warns about this when the daemon is
-active. To keep a screen you chose in the app, stop the daemon or set `idle_gif` to that GIF.
+The app and `ryujin run` share the cooler through a lock. In `auto` mode (**When hot**) the screen you apply
+stays while the machine is cool. When it gets hot the readings take over, and once it cools down your
+animation, GIF or clock comes back. The clock comes back in 24-hour format and a picture gives way to the
+configured idle screen, because the cooler reports neither. In **Always** the readings stay up; applying
+another screen switches back to **When hot** for you.
